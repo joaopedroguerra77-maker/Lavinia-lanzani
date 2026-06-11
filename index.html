@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Lavínia ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:white;background:linear-gradient(135deg,#2b0617,#8a123c,#ff6b9a,#4b0b68);overflow-x:hidden}
+main{max-width:1050px;margin:auto;padding:25px 15px 60px;position:relative;z-index:2}
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.card,.bloco{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);border-radius:30px;padding:30px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center}
+h1{font-size:clamp(38px,9vw,78px);margin:0 0 15px;text-shadow:0 0 20px rgba(255,255,255,.5)}
+h2{text-align:center;font-size:36px}
+p{font-size:18px;line-height:1.7}
+button,a{display:inline-block;margin:10px;padding:14px 22px;border-radius:30px;border:0;background:white;color:#9b1246;font-weight:bold;font-size:16px;text-decoration:none;cursor:pointer}
+.surpresa{display:none;animation:aparecer .8s ease;margin-top:20px}
+@keyframes aparecer{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+section{margin-top:25px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.foto{border-radius:24px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.35);background:rgba(255,255,255,.15)}
+.foto img{width:100%;height:360px;object-fit:cover;display:block}
+.contador{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
+.tempo{background:rgba(255,255,255,.18);border-radius:20px;padding:16px}
+.tempo strong{font-size:34px;display:block}
+.heart{position:fixed;bottom:-30px;color:pink;animation:subir linear infinite;z-index:1;pointer-events:none}
+@keyframes subir{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+footer{text-align:center;padding:30px;opacity:.9}
+@media(max-width:600px){.contador{grid-template-columns:repeat(2,1fr)}.foto img{height:420px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="card">
+<h1>Lavínia, eu te amo ❤️</h1>
+<p>Desde <b>01/01/2024</b>, minha vida ficou mais bonita. Cada momento com você virou uma lembrança que eu quero guardar para sempre.</p>
+<a href="#fotos">Ver nossas fotos</a>
+<button onclick="mostrarSurpresa()">Clique para ver uma surpresa</button>
+<a href="https://www.youtube.com/results?search_query=Te+Vivo+Luan+Santana" target="_blank">Nossa música 🎵</a>
+<div class="surpresa" id="surpresa"><div class="bloco">Lavínia, você é meu presente mais bonito. Obrigado por estar comigo, por me fazer feliz e por tornar meus dias mais leves. Eu quero viver muitos Dias dos Namorados ao seu lado. Eu te amo muito. 💖</div></div>
+</div>
+</section>
+
+<section>
+<h2>Nossa história 📸</h2>
+<div class="galeria" id="fotos">
+<div class="foto"><img src="foto1.jpg"></div>
+<div class="foto"><img src="foto2.jpg"></div>
+<div class="foto"><img src="foto3.jpg"></div>
+<div class="foto"><img src="foto4.jpg"></div>
+<div class="foto"><img src="foto5.jpg"></div>
+<div class="foto"><img src="foto6.jpg"></div>
+<div class="foto"><img src="foto7.jpg"></div>
+<div class="foto"><img src="foto8.jpg"></div>
+</div>
+</section>
+
+<section class="bloco">
+<h2>Para você 💌</h2>
+<p>Lavínia, nenhuma palavra consegue explicar tudo que você significa para mim. Você é meu carinho, minha paz, minha felicidade e uma das melhores partes da minha vida. Obrigado por cada sorriso, cada abraço, cada beijo e cada momento ao meu lado. Eu te vivo, eu te amo, e quero continuar escrevendo nossa história juntos. ❤️</p>
+</section>
+
+<section class="bloco">
+<h2>Nosso tempo juntos ⏳</h2>
+<div class="contador">
+<div class="tempo"><strong id="dias">0</strong>Dias</div>
+<div class="tempo"><strong id="horas">0</strong>Horas</div>
+<div class="tempo"><strong id="minutos">0</strong>Min</div>
+<div class="tempo"><strong id="segundos">0</strong>Seg</div>
+</div>
+</section>
+
+<footer>Feito com amor para Lavínia ❤️</footer>
+</main>
+<script>
+function mostrarSurpresa(){document.getElementById("surpresa").style.display="block"}
+function coracao(){const h=document.createElement("div");h.className="heart";h.innerHTML=Math.random()>.5?"❤️":"💕";h.style.left=Math.random()*100+"vw";h.style.fontSize=(Math.random()*22+18)+"px";h.style.animationDuration=(Math.random()*4+5)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),9000)}
+setInterval(coracao,350)
+const inicio=new Date("2024-01-01T00:00:00").getTime()
+function contador(){const agora=new Date().getTime();const diff=agora-inicio;document.getElementById("dias").textContent=Math.floor(diff/(1000*60*60*24));document.getElementById("horas").textContent=Math.floor((diff/(1000*60*60))%24);document.getElementById("minutos").textContent=Math.floor((diff/(1000*60))%60);document.getElementById("segundos").textContent=Math.floor((diff/1000)%60)}
+contador();setInterval(contador,1000)
+</script>
+</body>
+</html>
